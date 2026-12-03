@@ -1,0 +1,9 @@
+# Data pipeline, scoring and reproduce.sh (CPU only)
+pandas>=2.2
+scikit-learn>=1.4
+numpy
+# Running the model / evaluation notebook (GPU)
+# transformers>=5.3
+# peft>=0.17
+# accelerate
+# torch

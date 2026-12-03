@@ -1,0 +1,294 @@
+{
+  "rows": 1145,
+  "sizes": {
+    "train": 898,
+    "test": 124,
+    "val": 123
+  },
+  "by_split_origin": {
+    "train": {
+      "synthetic_expansion": 688,
+      "augmented_distractor": 80,
+      "augmented_abstain": 70,
+      "augmented_medium": 50,
+      "seed_handwritten": 10
+    },
+    "val": {
+      "synthetic_expansion": 95,
+      "augmented_distractor": 10,
+      "augmented_abstain": 10,
+      "augmented_medium": 8
+    },
+    "test": {
+      "synthetic_expansion": 96,
+      "augmented_distractor": 10,
+      "augmented_abstain": 10,
+      "augmented_medium": 8
+    }
+  },
+  "confidence_by_split": {
+    "train": {
+      "high": 774,
+      "low": 74,
+      "medium": 50
+    },
+    "val": {
+      "high": 105,
+      "low": 10,
+      "medium": 8
+    },
+    "test": {
+      "high": 106,
+      "low": 10,
+      "medium": 8
+    }
+  },
+  "root_cause_by_split": {
+    "auth_credential_error": {
+      "train": 29,
+      "val": 4,
+      "test": 6
+    },
+    "cache_failure": {
+      "train": 23,
+      "val": 3,
+      "test": 3
+    },
+    "capacity_resource_exhaustion": {
+      "train": 56,
+      "val": 8,
+      "test": 8
+    },
+    "certificate_tls_error": {
+      "train": 22,
+      "val": 3,
+      "test": 3
+    },
+    "concurrency_race_condition": {
+      "train": 31,
+      "val": 5,
+      "test": 4
+    },
+    "configuration_error": {
+      "train": 206,
+      "val": 27,
+      "test": 27
+    },
+    "data_migration_schema_error": {
+      "train": 22,
+      "val": 4,
+      "test": 3
+    },
+    "database_connection_exhaustion": {
+      "train": 9,
+      "val": 9,
+      "test": 4
+    },
+    "database_performance": {
+      "train": 26,
+      "val": 3,
+      "test": 2
+    },
+    "dependency_version_incompatibility": {
+      "train": 30,
+      "val": 4,
+      "test": 3
+    },
+    "deployment_regression": {
+      "train": 20,
+      "val": 3,
+      "test": 4
+    },
+    "disk_storage_exhaustion": {
+      "train": 23,
+      "val": 4,
+      "test": 3
+    },
+    "dns_error": {
+      "train": 13,
+      "val": 1,
+      "test": 3
+    },
+    "hardware_firmware_failure": {
+      "train": 54,
+      "val": 4,
+      "test": 5
+    },
+    "insufficient_evidence": {
+      "train": 74,
+      "val": 10,
+      "test": 10
+    },
+    "memory_exhaustion": {
+      "train": 26,
+      "val": 4,
+      "test": 2
+    },
+    "ml_model_data_issue": {
+      "train": 13,
+      "val": 2,
+      "test": 2
+    },
+    "network_connectivity": {
+      "train": 53,
+      "val": 8,
+      "test": 8
+    },
+    "security_policy_misconfiguration": {
+      "train": 39,
+      "val": 5,
+      "test": 6
+    },
+    "software_bug": {
+      "train": 69,
+      "val": 8,
+      "test": 10
+    },
+    "storage_io_failure": {
+      "train": 16,
+      "val": 1,
+      "test": 1
+    },
+    "third_party_dependency_failure": {
+      "train": 23,
+      "val": 1,
+      "test": 3
+    },
+    "time_sync_error": {
+      "train": 21,
+      "val": 2,
+      "test": 4
+    }
+  },
+  "category_by_split": {
+    "abstain": {
+      "train": 74,
+      "val": 10,
+      "test": 10
+    },
+    "application": {
+      "train": 100,
+      "val": 13,
+      "test": 14
+    },
+    "change_management": {
+      "train": 50,
+      "val": 7,
+      "test": 7
+    },
+    "configuration": {
+      "train": 206,
+      "val": 27,
+      "test": 27
+    },
+    "data_store": {
+      "train": 80,
+      "val": 19,
+      "test": 12
+    },
+    "external": {
+      "train": 23,
+      "val": 1,
+      "test": 3
+    },
+    "infrastructure": {
+      "train": 175,
+      "val": 21,
+      "test": 19
+    },
+    "ml_system": {
+      "train": 13,
+      "val": 2,
+      "test": 2
+    },
+    "network": {
+      "train": 109,
+      "val": 14,
+      "test": 18
+    },
+    "security": {
+      "train": 68,
+      "val": 9,
+      "test": 12
+    }
+  },
+  "cites_all_evidence_share": {
+    "train": 0.62,
+    "val": 0.642,
+    "test": 0.573
+  },
+  "max_cross_split_similarity": {
+    "test_vs_train": [
+      0.124,
+      "IIQ-0279",
+      "IIQ-0390"
+    ],
+    "val_vs_train": [
+      0.157,
+      "IIQ-0772",
+      "IIQ-0362"
+    ]
+  },
+  "changes": {
+    "removed": [
+      "IIQ-0821"
+    ],
+    "relabelled": [
+      [
+        "IIQ-0330",
+        "memory_exhaustion",
+        "hardware_firmware_failure"
+      ],
+      [
+        "IIQ-0684",
+        "memory_exhaustion",
+        "hardware_firmware_failure"
+      ]
+    ],
+    "abstain_normalized": [
+      [
+        "IIQ-0193",
+        [
+          "E001",
+          "E002",
+          "E003"
+        ],
+        "low"
+      ],
+      [
+        "IIQ-0294",
+        [
+          "ISO-001",
+          "PBR-002",
+          "API-003"
+        ],
+        "low"
+      ],
+      [
+        "IIQ-0608",
+        [
+          "EVD-001",
+          "EVD-002",
+          "EVD-003"
+        ],
+        "low"
+      ],
+      [
+        "IIQ-0621",
+        [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "low"
+      ]
+    ]
+  },
+  "validation_errors": 0,
+  "sha256": {
+    "train.csv": "07e7e33db8dd7727049671af7279a32ba9809909cab2df408d8e38db95119c27",
+    "val.csv": "7982641304ad08a1730afe9a87a49094e9f43153d119bb961578ade18d9ece86",
+    "test.csv": "29245add8629d529a9c078712249239f9b503f1bb28da6dcef73031604559c7d",
+    "IncidentIQ-RCA-v3-all.csv": "c7e8371e1f195e9b01bd122497a60f00d438da2b0e48120119f9fbc74393778c"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "source": "IncidentIQ-RCA-v2.1-scoped.csv",
+  "source_sha256": "99ac80cae115137e211eb2edb7ad1f5650bae41b4cce1ef7be857b3070ccdcef",
+  "seed": 42,
+  "sizes": {
+    "train": 699,
+    "test": 96,
+    "val": 95
+  },
+  "test_scope": {
+    "in_scope": 96
+  },
+  "max_5gram_jaccard_test_vs_train": [
+    0.12380952380952381,
+    "IIQ-0279",
+    "IIQ-0390"
+  ],
+  "max_5gram_jaccard_val_vs_train": [
+    0.15702479338842976,
+    "IIQ-0772",
+    "IIQ-0362"
+  ],
+  "leakage_problems": [],
+  "classes_missing_from_test": [
+    "insufficient_evidence"
+  ],
+  "manifest_sha256": "c163412b08452b2e47af298a455c168404e0e10ee507d1095f2cf9c49045c648"
+}

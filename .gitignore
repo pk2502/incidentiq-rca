@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+.DS_Store
+*.safetensors
+*.tar.gz
+*.zip
+model/
+_to_delete/

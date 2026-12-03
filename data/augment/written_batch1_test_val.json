@@ -1,0 +1,623 @@
+[
+ {
+  "split": "test",
+  "aug_type": "abstain",
+  "source_id": "IIQ-0524",
+  "keep": [
+   "E2"
+  ],
+  "recent_changes": "None",
+  "supporting": [],
+  "explanation": "The only evidence is a retry queue depth of 15k messages (E2), which shows that inventory updates are being retried but not why. This is consistent with write conflicts, a slow or failing consumer, replication lag or a downstream outage, and nothing here distinguishes between them. No recent change points to a specific cause, so the root cause cannot be determined from the available evidence.",
+  "next_steps": [
+   "Inspect error logs for failed inventory updates to see why messages are retried",
+   "Compare record versions between Warehouse and Storefront for an affected SKU",
+   "Check replication and consumer lag metrics for the inventory pipeline"
+  ]
+ },
+ {
+  "split": "test",
+  "aug_type": "abstain",
+  "source_id": "IIQ-0195",
+  "keep": [
+   "EVD-302"
+  ],
+  "recent_changes": "OTA update v6.8.2 rolled out to the device fleet.",
+  "supporting": [],
+  "explanation": "EVD-302 shows that 98% of devices on one subnet fail within two minutes of starting the v6.8.2 update, so the failure is tied to this rollout, but no device or bootloader logs are available. The failure could come from a corrupt or incompatible image, a network problem on that subnet, insufficient storage or a verification failure, and the evidence does not distinguish between them. Device-side logs are needed before naming a root cause.",
+  "next_steps": [
+   "Collect bootloader and update logs from an affected device",
+   "Verify the checksum and signature of the v6.8.2 image against the build artifact",
+   "Compare failure rates on other subnets to rule out a network-specific cause"
+  ]
+ },
+ {
+  "split": "test",
+  "aug_type": "abstain",
+  "source_id": "IIQ-0856",
+  "keep": [
+   "EVD-003"
+  ],
+  "recent_changes": "Updated iOS SDK to v3.1.0.",
+  "supporting": [],
+  "explanation": "EVD-003 ties all failures to iOS SDK v3.1.0 clients, so the new SDK release is clearly involved, but there is no client error log showing what fails. A 'Session Invalid' response could come from token handling changes, session storage, TLS or certificate pinning failures, or a server-side validation difference. Without client-side error details, a specific root cause cannot be identified.",
+  "next_steps": [
+   "Capture client-side error logs from an iOS device running SDK v3.1.0",
+   "Diff the authentication and networking changes in SDK v3.1.0 against the previous version",
+   "Test login with the previous SDK version against the current backend to confirm the regression"
+  ]
+ },
+ {
+  "split": "test",
+  "aug_type": "abstain",
+  "source_id": "IIQ-0635",
+  "keep": [
+   "EVD-002"
+  ],
+  "supporting": [],
+  "explanation": "EVD-002 shows 40% of nodes flagged as unhealthy, which explains the lost reduce slots but not why the nodes were flagged. Three changes were made at once (queue weights, speculative execution and the node health check script), and the evidence gives no reason for the unhealthy status, such as disk, memory or a health check error. The root cause cannot be identified from the data available.",
+  "next_steps": [
+   "Read the ResourceManager log for the reason each node was marked unhealthy",
+   "Run the updated health check script manually on an affected node",
+   "Check disk, memory and NodeManager status on the flagged nodes"
+  ]
+ },
+ {
+  "split": "test",
+  "aug_type": "abstain",
+  "source_id": "IIQ-0162",
+  "keep": [
+   "E1"
+  ],
+  "recent_changes": "None.",
+  "supporting": [],
+  "explanation": "E1 confirms the payment provider is rejecting the API key, but nothing shows why. The key could have been revoked, expired or rotated on the provider side, the service could be loading the wrong key, or the provider could be having an incident. With no recorded change and no information about which key the service uses, the root cause cannot be determined.",
+  "next_steps": [
+   "Check which key version the service loads and when it was last updated",
+   "Verify the key's status in the payment provider's dashboard",
+   "Check the provider's status page and contact support if the key is valid"
+  ]
+ },
+ {
+  "split": "test",
+  "aug_type": "abstain",
+  "source_id": "IIQ-0086",
+  "keep": [
+   "ML3"
+  ],
+  "supporting": [],
+  "explanation": "The only evidence, ML3, shows inference latency is normal, which rules out a capacity problem but says nothing about why accuracy dropped. The expansion to five new EU countries makes a change in input data likely, but it could be a distribution shift the model was not trained on, a preprocessing or encoding problem, or missing features for the new regions. Feature-level data is needed to tell these apart.",
+  "next_steps": [
+   "Compare input feature distributions for the new EU countries against the training data",
+   "Inspect preprocessing logs for errors or substituted values on EU requests",
+   "Measure accuracy per country to locate where the degradation is concentrated"
+  ]
+ },
+ {
+  "split": "test",
+  "aug_type": "abstain",
+  "source_id": "IIQ-0301",
+  "keep": [
+   "E1"
+  ],
+  "supporting": [],
+  "explanation": "E1 shows upstreams resetting connections, which explains the 502 errors but not their cause. Resets can come from upstream crashes or restarts, idle timeout mismatches, or resource limits on either side, and the higher load balancer connection limit could contribute, but no evidence connects them. There is no resource, timeout or upstream health data, so a root cause cannot be confirmed.",
+  "next_steps": [
+   "Check upstream service logs and restart events at the times of the resets",
+   "Review file descriptor and connection metrics on the gateway and upstream nodes",
+   "Compare gateway and upstream keep-alive and idle timeout settings"
+  ]
+ },
+ {
+  "split": "test",
+  "aug_type": "abstain",
+  "source_id": "IIQ-0302",
+  "keep": [
+   "E002"
+  ],
+  "supporting": [],
+  "explanation": "E002 shows a TCP handshake timeout on the RTSP port while packet loss is zero, so live view fails at connection setup. Two changes were made together, a codec switch to H.265 and router QoS changes, and either could cause this, as could a stalled streaming or transcoding service. The evidence does not show which, so the root cause cannot be determined.",
+  "next_steps": [
+   "Capture the RTSP handshake from an affected client to see where it stalls",
+   "Temporarily revert the router QoS change and retest live view",
+   "Check whether the mobile client supports H.265 and whether the edge transcoding service is running"
+  ]
+ },
+ {
+  "split": "test",
+  "aug_type": "abstain",
+  "source_id": "IIQ-0516",
+  "keep": [
+   "E002"
+  ],
+  "supporting": [],
+  "explanation": "The only evidence, E002, shows normal disk I/O and stable network throughput, which rules out storage and network capacity problems but does not explain the vanishing files. Last night's schema migration is a plausible suspect, but no log ties it to the failure, and a sync bug, a cleanup job or a metadata write failure would look the same. More evidence is needed before naming a root cause.",
+  "next_steps": [
+   "Search server logs for errors or rollbacks around the time an uploaded file disappears",
+   "Check whether metadata rows are created for affected uploads and later removed",
+   "Review cleanup jobs that could delete recently uploaded files"
+  ]
+ },
+ {
+  "split": "test",
+  "aug_type": "abstain",
+  "source_id": "IIQ-0691",
+  "keep": [
+   "E1"
+  ],
+  "supporting": [],
+  "explanation": "E1 only shows that PDF generation started for a report; it contains no error or warning. The migration to an Alpine-based image is a plausible cause, for example through missing fonts or libraries, but blank output could also come from a template, data or rendering bug. Without error logs from generation, the root cause cannot be identified.",
+  "next_steps": [
+   "Collect the full generation log for a blank report, including warnings",
+   "Compare installed fonts and rendering libraries between the old and new images",
+   "Render the same report with the previous container image to confirm whether the migration is involved"
+  ]
+ },
+ {
+  "split": "test",
+  "aug_type": "medium",
+  "source_id": "IIQ-0489",
+  "keep": [
+   "EVD-001",
+   "EVD-003"
+  ],
+  "supporting": [
+   "EVD-001",
+   "EVD-003"
+  ],
+  "explanation": "EVD-001 shows the bootloader failing to decompress the new firmware image (invalid header magic number), which points to an incompatibility between the zstd-compressed payload and the bootloader on these devices. EVD-003 explains why devices cannot recover: the fallback partition is corrupt and dual-bank fallback was disabled. The evidence does not show why decompression fails, such as missing zstd support in the bootloader versus a corrupted image, so confidence is medium.",
+  "next_steps": [
+   "Confirm whether the bootloader on affected hardware revisions supports zstd decompression",
+   "Verify the integrity of the published firmware image",
+   "Pause the rollout and re-enable dual-bank fallback before resuming"
+  ]
+ },
+ {
+  "split": "test",
+  "aug_type": "medium",
+  "source_id": "IIQ-0855",
+  "keep": [
+   "E1",
+   "E2",
+   "E3"
+  ],
+  "supporting": [
+   "E1",
+   "E2",
+   "E3"
+  ],
+  "explanation": "E1 shows transactions failing because EUR is sent where USD is expected, and E2 and E3 show the failing user has a USD profile but connects from Germany. Together with the newly enabled Automatic Currency Detection feature, this points to the feature choosing the currency from IP geolocation instead of the user profile. No log directly confirms that the gateway applied IP-based detection, so confidence is medium.",
+  "next_steps": [
+   "Check gateway debug logs to confirm the currency was set by IP-based detection",
+   "Disable Automatic Currency Detection for a subset of users and compare failure rates",
+   "Prefer the user's profile currency when one is set"
+  ]
+ },
+ {
+  "split": "test",
+  "aug_type": "medium",
+  "source_id": "IIQ-0724",
+  "keep": [
+   "G1",
+   "G3"
+  ],
+  "supporting": [
+   "G1"
+  ],
+  "explanation": "G1 shows token validation failing because of a 305-second clock skew, which matches the erratic 403 responses. The new node images are a plausible source of the skew if they changed time synchronization settings, but there is no NTP status data to confirm which nodes are affected or why. G3 is a routine validation message. Confidence is medium.",
+  "next_steps": [
+   "Check NTP or chrony sync status on every node running the new image",
+   "Correlate 403 responses with the node that served them",
+   "Fix time synchronization in the node image and redeploy"
+  ]
+ },
+ {
+  "split": "test",
+  "aug_type": "medium",
+  "source_id": "IIQ-0233",
+  "keep": [
+   "CERT-002",
+   "MEM-003"
+  ],
+  "supporting": [
+   "MEM-003"
+  ],
+  "explanation": "MEM-003 shows the recovery partition lacks free space to stage the new image, which would explain an update that hangs near the end and leaves the device unbootable. CERT-002 shows a separate certificate pinning failure after the OTA server certificate change, which could also interrupt updates. There is no update log showing where the process stopped, so the storage problem is the more likely cause but confidence is medium.",
+  "next_steps": [
+   "Get the update log from an affected device to see the exact failure point",
+   "Compare free space in the recovery partition with the new image size",
+   "Fix the certificate pinning mismatch separately so it does not mask the result"
+  ]
+ },
+ {
+  "split": "test",
+  "aug_type": "medium",
+  "source_id": "IIQ-0285",
+  "keep": [
+   "EV-B",
+   "EV-C"
+  ],
+  "supporting": [
+   "EV-B",
+   "EV-C"
+  ],
+  "explanation": "EV-B shows messages consumed at 10 per second against 500 produced, and EV-C shows deliveries being retried with exponential backoff, so the push provider is not accepting messages at the required rate. The move to a multi-tenant provider account makes provider-side throttling or a lower quota the likely cause. No provider error code confirms rate limiting, so confidence is medium.",
+  "next_steps": [
+   "Check provider responses for HTTP 429 or quota errors",
+   "Compare the multi-tenant account's rate limits with the previous account",
+   "Request a quota increase or add batching and per-tenant rate limiting"
+  ]
+ },
+ {
+  "split": "test",
+  "aug_type": "medium",
+  "source_id": "IIQ-0841",
+  "keep": [
+   "N1",
+   "N2",
+   "N3"
+  ],
+  "supporting": [
+   "N2",
+   "N3"
+  ],
+  "explanation": "N3 shows iOS delivery has dropped to zero while Android is unaffected, so the problem is specific to the APNs connection. N2's 403 Unauthorized response means Apple is rejecting the provider credentials, and since APNs certificates are maintained by an automated script, a failed certificate renewal is the likely cause. N1 is a routine per-device token error. The certificate's status is not shown, so confidence is medium.",
+  "next_steps": [
+   "Check the expiry date of the APNs certificate in use",
+   "Review the logs of the automated certificate renewal script",
+   "Renew and deploy the certificate, then monitor the iOS delivery rate"
+  ]
+ },
+ {
+  "split": "test",
+  "aug_type": "medium",
+  "source_id": "IIQ-0603",
+  "keep": [
+   "LOG_02",
+   "LOG_03",
+   "LOG_04"
+  ],
+  "supporting": [
+   "LOG_02",
+   "LOG_03",
+   "LOG_04"
+  ],
+  "explanation": "LOG_02 shows requests timing out while waiting for a database connection from the pool, which explains the 504 errors and the latency spike. LOG_03 (database CPU at 15%) and LOG_04 (low TCP retransmissions) rule out database load and network problems. The driver upgrade may be holding connections longer, but there are no pool utilization metrics confirming the pool is exhausted, so confidence is medium.",
+  "next_steps": [
+   "Check connection pool active and idle counts during peak traffic",
+   "Enable connection leak detection to find connections not returned to the pool",
+   "Test the previous driver version under the same load"
+  ]
+ },
+ {
+  "split": "test",
+  "aug_type": "medium",
+  "source_id": "IIQ-0677",
+  "keep": [
+   "E1",
+   "E3"
+  ],
+  "supporting": [
+   "E1",
+   "E3"
+  ],
+  "explanation": "E1 shows FCM rejecting requests with 401 Unauthorized, and E3 shows iOS notifications still succeeding, so the problem is limited to authentication with FCM. The recent change to Google Cloud project permissions makes a credential or permission problem the likely cause. The evidence does not show whether the service account key is invalid or the account lost a role, so confidence is medium.",
+  "next_steps": [
+   "Check the status and expiry of the service account key used for FCM",
+   "Verify the service account still has the Firebase Cloud Messaging role after the permission change",
+   "Rotate the key or restore the role, then confirm Android delivery recovers"
+  ]
+ },
+ {
+  "split": "val",
+  "aug_type": "abstain",
+  "source_id": "IIQ-0357",
+  "keep": [
+   "E002",
+   "E003"
+  ],
+  "supporting": [],
+  "explanation": "The evidence points in two directions: E002 shows DNS resolution for the auth domain slowing to 5 seconds, and E003 shows token validation failures from clock skew over 300 seconds. Either could cause sign-in loops, and two changes (an identity provider patch and DNS record updates) were made together. Neither signal is tied directly to the sign-in failures, so the root cause cannot be determined.",
+  "next_steps": [
+   "Check whether the identity provider is reachable from the auth gateway",
+   "Verify that the updated DNS records and their TTLs resolve correctly",
+   "Check time synchronization on the auth servers"
+  ]
+ },
+ {
+  "split": "val",
+  "aug_type": "abstain",
+  "source_id": "IIQ-0397",
+  "keep": [
+   "E1"
+  ],
+  "recent_changes": "No recent changes.",
+  "supporting": [],
+  "explanation": "E1 shows Logstash rejecting batches with 403 Forbidden, but there is no information about which credentials the shipper uses or whether anything changed on the Logstash side. A 403 could come from an invalid or rotated key, a permission change or a network policy, so the root cause cannot be determined.",
+  "next_steps": [
+   "Compare the API key configured in the shipper with the one Logstash expects",
+   "Check Logstash access logs for the reason requests are rejected",
+   "Review recent changes to Logstash authentication or network policies"
+  ]
+ },
+ {
+  "split": "val",
+  "aug_type": "abstain",
+  "source_id": "IIQ-0033",
+  "keep": [
+   "E3"
+  ],
+  "recent_changes": "Deployed v2.4.1.",
+  "supporting": [],
+  "explanation": "The only evidence is E3: database CPU is stable at 30%, which suggests the database itself is not overloaded. The timeouts started after v2.4.1 was deployed, but nothing shows what changed or where checkout requests are waiting. The cause could be connection pool limits, a slow downstream service or a code regression in v2.4.1, so more evidence is needed.",
+  "next_steps": [
+   "Check database connection pool utilization and wait times",
+   "Trace a slow checkout request to find where the time is spent",
+   "Review the v2.4.1 changes that affect the checkout path or database usage"
+  ]
+ },
+ {
+  "split": "val",
+  "aug_type": "abstain",
+  "source_id": "IIQ-0139",
+  "keep": [
+   "E-4101"
+  ],
+  "supporting": [],
+  "explanation": "E-4101 confirms the integrity failure for one object but not its cause. Two changes were made in the same migration (multi-part uploads and a move to Glacier Deep Archive), and a mismatch can also appear if multi-part checksums are compared with whole-object MD5 hashes. There is no information on the failure pattern or upload errors, so the root cause cannot be determined.",
+  "next_steps": [
+   "Check whether failures correlate with object size or with multi-part uploads",
+   "Compare checksums using the same method on both sides",
+   "Review transfer logs for retried or failed upload parts"
+  ]
+ },
+ {
+  "split": "val",
+  "aug_type": "abstain",
+  "source_id": "IIQ-0642",
+  "keep": [
+   "EVD-803"
+  ],
+  "supporting": [],
+  "explanation": "EVD-803 shows verification latency up 400% because of timeouts waiting for knowledge graph nodes, so the new graph is involved. But two changes were made together, a new knowledge graph and a new trust scoring algorithm, and it is not clear whether low scores come from timeouts, missing sources in the graph or the new scoring rules. The root cause cannot be determined from this evidence alone.",
+  "next_steps": [
+   "Check whether commonly cited sources are present in the new knowledge graph",
+   "Score a sample of articles with the old algorithm against the new graph to separate the two changes",
+   "Measure how many verifications hit timeouts and how they are scored"
+  ]
+ },
+ {
+  "split": "val",
+  "aug_type": "abstain",
+  "source_id": "IIQ-0601",
+  "keep": [
+   "E3"
+  ],
+  "recent_changes": "None",
+  "supporting": [],
+  "explanation": "The job fails with out-of-memory errors, but the only evidence (E3) is a progress log showing it had processed 500,000 of 10 million records. There is no heap data and no recorded change, so the cause could be data volume growth, a memory leak or a heap size that is too small. A root cause cannot be identified without memory data.",
+  "next_steps": [
+   "Collect heap usage over the job run and a heap dump at failure",
+   "Compare the record count with previous successful runs",
+   "Check the job's configured heap size"
+  ]
+ },
+ {
+  "split": "val",
+  "aug_type": "abstain",
+  "source_id": "IIQ-0231",
+  "keep": [
+   "E1"
+  ],
+  "recent_changes": "None.",
+  "supporting": [],
+  "explanation": "E1 shows PDF generation timing out after 30 seconds for large datasets, but nothing shows why it is slow. Possible causes include memory pressure, slow data retrieval, or large reports simply needing more than 30 seconds. Without resource or data access metrics, the root cause cannot be determined.",
+  "next_steps": [
+   "Check memory and CPU usage of report workers during large reports",
+   "Measure data retrieval time compared with rendering time",
+   "Check whether workers are restarted or killed during generation"
+  ]
+ },
+ {
+  "split": "val",
+  "aug_type": "abstain",
+  "source_id": "IIQ-0096",
+  "keep": [
+   "T-2"
+  ],
+  "symptoms": "Scheduled jobs not triggering",
+  "recent_changes": "No recent changes.",
+  "supporting": [],
+  "explanation": "The only evidence, T-2, shows the daily_cleanup job was scheduled for 02:00, but there is no log of the scheduler attempting or failing to run it. Jobs could be missed because of a stopped scheduler, a lock or leader-election problem, a clock or timezone issue, or a configuration change. The root cause cannot be determined from this evidence.",
+  "next_steps": [
+   "Check whether the scheduler process was running at 02:00 and what it logged",
+   "Compare the system clock and timezone with a reference time source",
+   "Review recent changes to job definitions and scheduler configuration"
+  ]
+ },
+ {
+  "split": "val",
+  "aug_type": "abstain",
+  "source_id": "IIQ-0493",
+  "keep": [
+   "E2"
+  ],
+  "recent_changes": "None",
+  "supporting": [],
+  "explanation": "E2 shows the cache at 99% of its memory limit, which is consistent with a low hit rate but does not explain it. A full cache could come from organic data growth, a change in key patterns, a lower memory limit or missing expirations. With no recorded change and no data on evictions or key patterns, the root cause cannot be determined.",
+  "next_steps": [
+   "Sample current cache keys and compare their patterns with last week",
+   "Check the eviction rate and key TTLs",
+   "Review recent changes to code that writes to the cache"
+  ]
+ },
+ {
+  "split": "val",
+  "aug_type": "abstain",
+  "source_id": "IIQ-0414",
+  "keep": [
+   "E1",
+   "E2"
+  ],
+  "recent_changes": "None.",
+  "supporting": [],
+  "explanation": "E1 and E2 confirm Task-A was started by two workers, which matches the symptom but not its cause. Duplicate runs can come from a lock that is not exclusive, a lock that expires before the task finishes, a worker retrying after a timeout, or two active schedulers. There are no lock logs or configuration details, so the root cause cannot be determined.",
+  "next_steps": [
+   "Check distributed lock logs to see whether both workers acquired the lock",
+   "Compare the lock TTL with how long Task-A runs",
+   "Verify that only one scheduler instance is active"
+  ]
+ },
+ {
+  "split": "val",
+  "aug_type": "medium",
+  "source_id": "IIQ-0072",
+  "keep": [
+   "EVD-001",
+   "EVD-002"
+  ],
+  "supporting": [
+   "EVD-001",
+   "EVD-002"
+  ],
+  "explanation": "EVD-002 shows WAN latency spikes causing heartbeat timeouts and clients falsely marked offline, which started after the heartbeat interval was cut from 30s to 5s. EVD-001 shows version conflicts when those clients commit. The likely cause is that the timeout settings were not adjusted for the shorter interval, but the configuration itself is not shown, so confidence is medium.",
+  "next_steps": [
+   "Review the heartbeat timeout threshold against the new 5-second interval",
+   "Correlate false offline events with version conflicts per session",
+   "Increase the timeout or restore the 30-second interval and compare conflict rates"
+  ]
+ },
+ {
+  "split": "val",
+  "aug_type": "medium",
+  "source_id": "IIQ-0158",
+  "keep": [
+   "EVD-001",
+   "EVD-002"
+  ],
+  "supporting": [
+   "EVD-002"
+  ],
+  "explanation": "EVD-002 shows download throughput capped at 2 Mbps on a 100 Mbps link, which explains the continuous buffering and points to a delivery-path problem such as clients reaching a distant or wrong server. EVD-001 shows a separate DRM license failure from the new APAC endpoint, which could explain crashes on high-bitrate content. There is no routing data showing which servers clients reach, so confidence is medium.",
+  "next_steps": [
+   "Trace which CDN edge servers APAC clients are routed to",
+   "Check the CDN geolocation routing configuration for APAC",
+   "Investigate the HTTP 403 from the new DRM license endpoint separately"
+  ]
+ },
+ {
+  "split": "val",
+  "aug_type": "medium",
+  "source_id": "IIQ-0742",
+  "keep": [
+   "E1",
+   "E3",
+   "E4"
+  ],
+  "supporting": [
+   "E1",
+   "E3",
+   "E4"
+  ],
+  "explanation": "E4 shows the heap nearly full (15.5 of 16 GB) and E1 shows the JVM spending 92% of its time in garbage collection, which explains the 100% CPU. E3 shows the new session cache has no eviction policy, so it can grow without limit. No heap breakdown confirms that the cache is what fills the heap, so confidence is medium.",
+  "next_steps": [
+   "Take a heap dump and check how much memory the session cache holds",
+   "Set an eviction policy and size limit on the session cache",
+   "Monitor heap usage after the change"
+  ]
+ },
+ {
+  "split": "val",
+  "aug_type": "medium",
+  "source_id": "IIQ-0761",
+  "keep": [
+   "EVD-002",
+   "EVD-003"
+  ],
+  "supporting": [
+   "EVD-002",
+   "EVD-003"
+  ],
+  "explanation": "EVD-003 shows the batch size is hardcoded to 4, which may exceed GPU memory for the new 1024x1024 model, and EVD-002 shows workers being killed for running out of memory while the queue grows. Together they point to the new model needing more GPU memory than is available at this batch size. There is no GPU allocation error confirming it, so confidence is medium.",
+  "next_steps": [
+   "Check GPU logs for CUDA out-of-memory errors",
+   "Measure peak GPU memory for the new model at batch sizes 1 to 4",
+   "Make batch size configurable and lower it for the new model"
+  ]
+ },
+ {
+  "split": "val",
+  "aug_type": "medium",
+  "source_id": "IIQ-0574",
+  "keep": [
+   "E1",
+   "E3"
+  ],
+  "supporting": [
+   "E1",
+   "E3"
+  ],
+  "explanation": "E1 shows a NullPointerException in the discount engine and E3 shows other discount codes working normally, so the failure is specific to SUMMER24. The code was added with a manual SQL script, so an incomplete or incorrect insert, such as a row missing from a related table, is the likely cause. The database contents are not shown, so confidence is medium.",
+  "next_steps": [
+   "Query all promotion tables for SUMMER24 and compare with a working code",
+   "Review the manual SQL script for missing inserts",
+   "Add a null check in DiscountEngine.apply so a bad code returns a clear error"
+  ]
+ },
+ {
+  "split": "val",
+  "aug_type": "medium",
+  "source_id": "IIQ-0484",
+  "keep": [
+   "EVD-4801",
+   "EVD-4803"
+  ],
+  "supporting": [
+   "EVD-4801"
+  ],
+  "explanation": "EVD-4801 shows SSL handshakes failing because the new CDN edge serves an incomplete certificate chain, which would stop book downloads after the CDN migration. EVD-4803 points to a second possible cause: old firmware has a hardcoded DRM endpoint that is incompatible with the new license server. Both changes were made together and there is no breakdown of failures by firmware version, so the certificate problem is the more likely cause but confidence is medium.",
+  "next_steps": [
+   "Verify the certificate chain served by the new CDN edge",
+   "Break down download failures by firmware version",
+   "Fix the certificate chain first, then check whether failures remain on old firmware"
+  ]
+ },
+ {
+  "split": "val",
+  "aug_type": "medium",
+  "source_id": "IIQ-0627",
+  "keep": [
+   "E2",
+   "E3"
+  ],
+  "supporting": [
+   "E2",
+   "E3"
+  ],
+  "explanation": "E2 shows local disk on the worker nodes at 100%, and E3 shows the renderer writing large temporary buffers during PDF generation. Since AdvancedPDF was introduced, temporary files for large reports likely fill the disk and produce empty output. No write error from the renderer confirms this, so confidence is medium.",
+  "next_steps": [
+   "Check renderer logs for write errors during large reports",
+   "Measure /tmp usage while generating a large report",
+   "Clean up temporary files after rendering or move them to a larger volume"
+  ]
+ },
+ {
+  "split": "val",
+  "aug_type": "medium",
+  "source_id": "IIQ-0703",
+  "keep": [
+   "ev_3701",
+   "ev_3702"
+  ],
+  "supporting": [
+   "ev_3701",
+   "ev_3702"
+  ],
+  "explanation": "ev_3701 shows confidence dropping for the 'traditional attire' class and ev_3702 shows misclassification reports up 40% for specific regions, both after retraining on the expanded dataset. This points to a problem with the new training data, such as under-representation of those regions. The dataset composition is not shown, so confidence is medium.",
+  "next_steps": [
+   "Audit the regional and cultural composition of the new training dataset",
+   "Compare per-region accuracy of the new and previous models",
+   "Rebalance the dataset or reweight under-represented classes and retrain"
+  ]
+ }
+]

@@ -1,0 +1,3 @@
+incident_id,field,old,new,reason
+IIQ-0330,root_cause,memory_exhaustion,hardware_firmware_failure,original label memory_configuration_incompatibility is a hardware/BIOS memory configuration fault; keyword mapping mis-routed it
+IIQ-0684,root_cause,memory_exhaustion,hardware_firmware_failure,same as IIQ-0330 (ECC errors from DIMM/BIOS interleaving config)

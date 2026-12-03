@@ -1,0 +1,2 @@
+incident_id,action,reason
+IIQ-0821,remove,crypto-mixer anonymity layer: remediating it would mean improving a transaction-obfuscation tool; out of scope for the project

@@ -1,0 +1,400 @@
+{
+  "rows": 1048,
+  "sizes": {
+    "train": 801,
+    "test": 124,
+    "val": 123
+  },
+  "by_split_origin": {
+    "train": {
+      "synthetic_expansion": 597,
+      "augmented_distractor": 76,
+      "augmented_abstain": 70,
+      "augmented_medium": 48,
+      "seed_handwritten": 10
+    },
+    "val": {
+      "synthetic_expansion": 95,
+      "augmented_distractor": 10,
+      "augmented_abstain": 10,
+      "augmented_medium": 8
+    },
+    "test": {
+      "synthetic_expansion": 96,
+      "augmented_distractor": 10,
+      "augmented_abstain": 10,
+      "augmented_medium": 8
+    }
+  },
+  "confidence_by_split": {
+    "train": {
+      "high": 679,
+      "low": 74,
+      "medium": 48
+    },
+    "val": {
+      "high": 105,
+      "low": 10,
+      "medium": 8
+    },
+    "test": {
+      "high": 106,
+      "low": 10,
+      "medium": 8
+    }
+  },
+  "root_cause_by_split": {
+    "auth_credential_error": {
+      "train": 29,
+      "val": 4,
+      "test": 6
+    },
+    "cache_failure": {
+      "train": 23,
+      "val": 3,
+      "test": 3
+    },
+    "capacity_resource_exhaustion": {
+      "train": 56,
+      "val": 8,
+      "test": 8
+    },
+    "certificate_tls_error": {
+      "train": 22,
+      "val": 3,
+      "test": 3
+    },
+    "concurrency_race_condition": {
+      "train": 31,
+      "val": 5,
+      "test": 4
+    },
+    "configuration_error": {
+      "train": 80,
+      "val": 27,
+      "test": 27
+    },
+    "data_migration_schema_error": {
+      "train": 22,
+      "val": 4,
+      "test": 3
+    },
+    "database_connection_exhaustion": {
+      "train": 20,
+      "val": 9,
+      "test": 4
+    },
+    "database_performance": {
+      "train": 26,
+      "val": 3,
+      "test": 2
+    },
+    "dependency_version_incompatibility": {
+      "train": 30,
+      "val": 4,
+      "test": 3
+    },
+    "deployment_regression": {
+      "train": 20,
+      "val": 3,
+      "test": 4
+    },
+    "disk_storage_exhaustion": {
+      "train": 23,
+      "val": 4,
+      "test": 3
+    },
+    "dns_error": {
+      "train": 22,
+      "val": 1,
+      "test": 3
+    },
+    "hardware_firmware_failure": {
+      "train": 54,
+      "val": 4,
+      "test": 5
+    },
+    "insufficient_evidence": {
+      "train": 74,
+      "val": 10,
+      "test": 10
+    },
+    "memory_exhaustion": {
+      "train": 26,
+      "val": 4,
+      "test": 2
+    },
+    "ml_model_data_issue": {
+      "train": 22,
+      "val": 2,
+      "test": 2
+    },
+    "network_connectivity": {
+      "train": 53,
+      "val": 8,
+      "test": 8
+    },
+    "security_policy_misconfiguration": {
+      "train": 39,
+      "val": 5,
+      "test": 6
+    },
+    "software_bug": {
+      "train": 69,
+      "val": 8,
+      "test": 10
+    },
+    "storage_io_failure": {
+      "train": 16,
+      "val": 1,
+      "test": 1
+    },
+    "third_party_dependency_failure": {
+      "train": 23,
+      "val": 1,
+      "test": 3
+    },
+    "time_sync_error": {
+      "train": 21,
+      "val": 2,
+      "test": 4
+    }
+  },
+  "category_by_split": {
+    "abstain": {
+      "train": 74,
+      "val": 10,
+      "test": 10
+    },
+    "application": {
+      "train": 100,
+      "val": 13,
+      "test": 14
+    },
+    "change_management": {
+      "train": 50,
+      "val": 7,
+      "test": 7
+    },
+    "configuration": {
+      "train": 80,
+      "val": 27,
+      "test": 27
+    },
+    "data_store": {
+      "train": 91,
+      "val": 19,
+      "test": 12
+    },
+    "external": {
+      "train": 23,
+      "val": 1,
+      "test": 3
+    },
+    "infrastructure": {
+      "train": 175,
+      "val": 21,
+      "test": 19
+    },
+    "ml_system": {
+      "train": 22,
+      "val": 2,
+      "test": 2
+    },
+    "network": {
+      "train": 118,
+      "val": 14,
+      "test": 18
+    },
+    "security": {
+      "train": 68,
+      "val": 9,
+      "test": 12
+    }
+  },
+  "cites_all_evidence_share": {
+    "train": 0.603,
+    "val": 0.642,
+    "test": 0.573
+  },
+  "max_cross_split_similarity": {
+    "test_vs_train": [
+      0.124,
+      "IIQ-0279",
+      "IIQ-0390"
+    ],
+    "val_vs_train": [
+      0.157,
+      "IIQ-0772",
+      "IIQ-0362"
+    ]
+  },
+  "changes_from_v3": {
+    "removed_v4": [
+      "IIQ-0006",
+      "IIQ-0009",
+      "IIQ-0010",
+      "IIQ-0013",
+      "IIQ-0016",
+      "IIQ-0020",
+      "IIQ-0021",
+      "IIQ-0022",
+      "IIQ-0025",
+      "IIQ-0026",
+      "IIQ-0044",
+      "IIQ-0046",
+      "IIQ-0050",
+      "IIQ-0064",
+      "IIQ-0070",
+      "IIQ-0073",
+      "IIQ-0074",
+      "IIQ-0076",
+      "IIQ-0079",
+      "IIQ-0098",
+      "IIQ-0101",
+      "IIQ-0104",
+      "IIQ-0106",
+      "IIQ-0112",
+      "IIQ-0118",
+      "IIQ-0119",
+      "IIQ-0121",
+      "IIQ-0122",
+      "IIQ-0126",
+      "IIQ-0128",
+      "IIQ-0130",
+      "IIQ-0132",
+      "IIQ-0148",
+      "IIQ-0152",
+      "IIQ-0157",
+      "IIQ-0159",
+      "IIQ-0160",
+      "IIQ-0164",
+      "IIQ-0166",
+      "IIQ-0167",
+      "IIQ-0175",
+      "IIQ-0176",
+      "IIQ-0180",
+      "IIQ-0183",
+      "IIQ-0191",
+      "IIQ-0194",
+      "IIQ-0194-D",
+      "IIQ-0196",
+      "IIQ-0198",
+      "IIQ-0201",
+      "IIQ-0205",
+      "IIQ-0207",
+      "IIQ-0214",
+      "IIQ-0217",
+      "IIQ-0220",
+      "IIQ-0223",
+      "IIQ-0224",
+      "IIQ-0226",
+      "IIQ-0229",
+      "IIQ-0251",
+      "IIQ-0253",
+      "IIQ-0257",
+      "IIQ-0258",
+      "IIQ-0261",
+      "IIQ-0263",
+      "IIQ-0265",
+      "IIQ-0266",
+      "IIQ-0267",
+      "IIQ-0274",
+      "IIQ-0277",
+      "IIQ-0296",
+      "IIQ-0297",
+      "IIQ-0299",
+      "IIQ-0306",
+      "IIQ-0308",
+      "IIQ-0309",
+      "IIQ-0313",
+      "IIQ-0313-D",
+      "IIQ-0323",
+      "IIQ-0331",
+      "IIQ-0337",
+      "IIQ-0340",
+      "IIQ-0341",
+      "IIQ-0342",
+      "IIQ-0344",
+      "IIQ-0347",
+      "IIQ-0353",
+      "IIQ-0363",
+      "IIQ-0366",
+      "IIQ-0370",
+      "IIQ-0373",
+      "IIQ-0378",
+      "IIQ-0403",
+      "IIQ-0416",
+      "IIQ-0429",
+      "IIQ-0443",
+      "IIQ-0454",
+      "IIQ-0463",
+      "IIQ-0492",
+      "IIQ-0494",
+      "IIQ-0514",
+      "IIQ-0518",
+      "IIQ-0547-M",
+      "IIQ-0563-D",
+      "IIQ-0570",
+      "IIQ-0575",
+      "IIQ-0584",
+      "IIQ-0585",
+      "IIQ-0606",
+      "IIQ-0607",
+      "IIQ-0646",
+      "IIQ-0661",
+      "IIQ-0665",
+      "IIQ-0680-M",
+      "IIQ-0688",
+      "IIQ-0730",
+      "IIQ-0733",
+      "IIQ-0745",
+      "IIQ-0746",
+      "IIQ-0759-D",
+      "IIQ-0807",
+      "IIQ-0816",
+      "IIQ-0825",
+      "IIQ-0836",
+      "IIQ-0869",
+      "IIQ-0890"
+    ],
+    "added_thin_class": [
+      "IIQ-0891",
+      "IIQ-0892",
+      "IIQ-0893",
+      "IIQ-0894",
+      "IIQ-0895",
+      "IIQ-0896",
+      "IIQ-0897",
+      "IIQ-0898",
+      "IIQ-0899",
+      "IIQ-0900",
+      "IIQ-0901",
+      "IIQ-0902",
+      "IIQ-0903",
+      "IIQ-0904",
+      "IIQ-0905",
+      "IIQ-0906",
+      "IIQ-0907",
+      "IIQ-0908",
+      "IIQ-0909",
+      "IIQ-0910",
+      "IIQ-0911",
+      "IIQ-0912",
+      "IIQ-0913",
+      "IIQ-0914",
+      "IIQ-0915",
+      "IIQ-0916",
+      "IIQ-0917",
+      "IIQ-0918",
+      "IIQ-0919"
+    ]
+  },
+  "validation_errors": 0,
+  "sha256": {
+    "train.csv": "13350e79bb0f5a57dcb8b9851cc99f2ae71a9239ee9c3b4e7cba9c987415c49d",
+    "val.csv": "7982641304ad08a1730afe9a87a49094e9f43153d119bb961578ade18d9ece86",
+    "test.csv": "29245add8629d529a9c078712249239f9b503f1bb28da6dcef73031604559c7d",
+    "IncidentIQ-RCA-v4-all.csv": "fc5b2681fcdd8c0d3e637560e3a701282dc23d4b6ad4d8e14e25fe1e236412dc"
+  }
+}

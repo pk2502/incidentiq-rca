@@ -1,0 +1,178 @@
+{
+  "source_file": "IncidentIQ-RCA-Seed-v1.csv",
+  "source_sha256": "dc95322700aa7f4659173bdb016aa00da4f48293fa0aa977531689c10bf26d75",
+  "rows": 890,
+  "validation_errors": [],
+  "fence_stripped_rows": [
+    147,
+    462,
+    590,
+    632,
+    666,
+    868
+  ],
+  "prompt_repairs": [
+    [
+      13,
+      "escaped inner quote",
+      304
+    ],
+    [
+      13,
+      "escaped inner quote",
+      307
+    ],
+    [
+      134,
+      "escaped inner quote",
+      240
+    ],
+    [
+      134,
+      "escaped inner quote",
+      253
+    ],
+    [
+      134,
+      "escaped inner quote",
+      360
+    ],
+    [
+      134,
+      "escaped inner quote",
+      370
+    ],
+    [
+      420,
+      "escaped inner quote",
+      306
+    ],
+    [
+      420,
+      "escaped inner quote",
+      317
+    ],
+    [
+      486,
+      "escaped backslash",
+      586
+    ],
+    [
+      486,
+      "escaped backslash",
+      596
+    ],
+    [
+      486,
+      "escaped backslash",
+      605
+    ],
+    [
+      604,
+      "escaped inner quote",
+      369
+    ],
+    [
+      821,
+      "escaped backslash",
+      395
+    ],
+    [
+      821,
+      "escaped backslash",
+      638
+    ],
+    [
+      821,
+      "escaped backslash",
+      648
+    ],
+    [
+      821,
+      "escaped backslash",
+      654
+    ],
+    [
+      856,
+      "escaped backslash",
+      560
+    ],
+    [
+      856,
+      "escaped backslash",
+      568
+    ],
+    [
+      856,
+      "escaped backslash",
+      587
+    ]
+  ],
+  "abstain_confidence_forced_low": [
+    [
+      293,
+      "medium"
+    ],
+    [
+      607,
+      "high"
+    ]
+  ],
+  "repaired_prompt_rows": [
+    13,
+    134,
+    420,
+    486,
+    604,
+    821,
+    856
+  ],
+  "root_cause_counts": {
+    "configuration_error": 251,
+    "software_bug": 81,
+    "capacity_resource_exhaustion": 63,
+    "network_connectivity": 61,
+    "hardware_firmware_failure": 52,
+    "security_policy_misconfiguration": 41,
+    "concurrency_race_condition": 33,
+    "dependency_version_incompatibility": 31,
+    "auth_credential_error": 30,
+    "memory_exhaustion": 27,
+    "database_performance": 23,
+    "cache_failure": 22,
+    "disk_storage_exhaustion": 21,
+    "time_sync_error": 21,
+    "data_migration_schema_error": 21,
+    "certificate_tls_error": 20,
+    "third_party_dependency_failure": 20,
+    "deployment_regression": 18,
+    "database_connection_exhaustion": 17,
+    "storage_io_failure": 12,
+    "dns_error": 11,
+    "ml_model_data_issue": 10,
+    "insufficient_evidence": 4
+  },
+  "category_counts": {
+    "configuration": 251,
+    "infrastructure": 175,
+    "application": 114,
+    "network": 113,
+    "data_store": 83,
+    "security": 71,
+    "change_management": 49,
+    "external": 20,
+    "ml_system": 10,
+    "abstain": 4
+  },
+  "confidence_counts": {
+    "high": 886,
+    "low": 4
+  },
+  "cites_all_evidence": 665,
+  "origin_counts": {
+    "synthetic_expansion": 880,
+    "seed_handwritten": 10
+  },
+  "output_sha256": "a094ca095c2ce409f6597111f077b778c82199eaeeb86dcdec007d9b38591de6",
+  "instruction": "Diagnose this incident. Return JSON with root_cause, incident_category, confidence, supporting_evidence_ids, explanation, next_steps. Use only cited evidence and abstain if inconclusive (root_cause \"insufficient_evidence\", confidence \"low\").\nAllowed root_cause values: auth_credential_error, cache_failure, capacity_resource_exhaustion, certificate_tls_error, concurrency_race_condition, configuration_error, data_migration_schema_error, database_connection_exhaustion, database_performance, dependency_version_incompatibility, deployment_regression, disk_storage_exhaustion, dns_error, hardware_firmware_failure, insufficient_evidence, memory_exhaustion, ml_model_data_issue, network_connectivity, security_policy_misconfiguration, software_bug, storage_io_failure, third_party_dependency_failure, time_sync_error.\nAllowed incident_category values: abstain, application, change_management, configuration, data_store, external, infrastructure, ml_system, network, security."
+}
